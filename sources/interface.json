@@ -106,6 +106,12 @@
   "nb.editorSettings.addonsSection": {
     "message": "Addons"
   },
+  "nb.editorSettings.animateBackpackExperimental": {
+    "message": "Animate backpack (experimental)"
+  },
+  "nb.editorSettings.animateBackpackHelp": {
+    "message": "If checked, the backpack will transition smoothly between being open and closed. Does not work on Firefox or Safari."
+  },
   "nb.editorSettings.blockColors": {
     "message": "Block colors"
   },
@@ -199,6 +205,9 @@
   "nb.editorSettings.encodingBitRateHelp": {
     "message": "Defines the bit rate for sounds encoded in NitroBolt."
   },
+  "nb.editorSettings.export": {
+    "message": "Export"
+  },
   "nb.editorSettings.extendableArrowsLeft": {
     "message": "Extendable arrows on left"
   },
@@ -253,6 +262,9 @@
   },
   "nb.editorSettings.hidePauseHelp": {
     "message": "Removes the pause button from the project controls."
+  },
+  "nb.editorSettings.import": {
+    "message": "Import"
   },
   "nb.editorSettings.inwardSelection": {
     "message": "Inward block selection"
@@ -374,6 +386,9 @@
   "nb.editorSettings.keymap.pauseProject": {
     "message": "Pause project"
   },
+  "nb.editorSettings.keymap.peekAtWorkspace": {
+    "message": "Peek at workspace"
+  },
   "nb.editorSettings.keymap.popups": {
     "message": "Popups"
   },
@@ -493,6 +508,9 @@
   },
   "nb.editorSettings.openAccentManager": {
     "message": "Open Accent Manager"
+  },
+  "nb.editorSettings.overwriteWarning": {
+    "message": "Are you sure you want to overwrite all editor settings? This is irreversible."
   },
   "nb.editorSettings.paddingSize": {
     "message": "Padding size (50-200%):"
@@ -917,6 +935,14 @@
     "message": "New window",
     "description": "Menu bar item that creates a new window."
   },
+  "nb.menuBar.projectSettings": {
+    "message": "Project Settings",
+    "description": "Menu bar item for project settings"
+  },
+  "nb.monitor.contextMenu.checkbox": {
+    "message": "Checkbox",
+    "description": "Menu item to switch to the checkbox monitor"
+  },
   "nb.monitor.contextMenu.default": {
     "message": "Normal Readout",
     "description": "Menu item to switch to the default monitor"
@@ -944,6 +970,425 @@
   "nb.monitor.contextMenu.sliderRange": {
     "message": "Change Slider Range",
     "description": "Menu item to change the slider range"
+  },
+  "nb.openProjectSettings": {
+    "message": "Open project settings",
+    "description": "Button to open project settings in embeds"
+  },
+  "nb.projectModal.colors": {
+    "message": "Colors",
+    "description": "Project settings modal section"
+  },
+  "nb.projectModal.controls": {
+    "message": "Controls",
+    "description": "Project settings modal section"
+  },
+  "nb.projectModal.loadingScreen": {
+    "message": "Loading Screen",
+    "description": "Project settings modal section"
+  },
+  "nb.projectModal.monitors": {
+    "message": "Monitors",
+    "description": "Project settings modal section"
+  },
+  "nb.projectSettings.advancedSettings": {
+    "message": "Advanced",
+    "description": "Section title for advanced project settings"
+  },
+  "nb.projectSettings.appBackgroundThrottling": {
+    "message": "Background throttling"
+  },
+  "nb.projectSettings.appBackgroundThrottlingHelp": {
+    "message": "Allows the project to be throttled when minimized or hidden."
+  },
+  "nb.projectSettings.appPackageName": {
+    "message": "Package name:"
+  },
+  "nb.projectSettings.appPackageNameHelp": {
+    "message": "This should be a unique name used only by your application. The same project should always have the same package name."
+  },
+  "nb.projectSettings.appSettings": {
+    "message": "Application",
+    "description": "Section title for packaged app settings"
+  },
+  "nb.projectSettings.appVersion": {
+    "message": "Package version:"
+  },
+  "nb.projectSettings.appVersionHelp": {
+    "message": "The version of the project. Updating the version is completely optional and doesn't affect your project's behavior. It may appear in places like about screens depending on the environment. Should be formatted as X.Y.Z."
+  },
+  "nb.projectSettings.appWindowControls": {
+    "message": "Frameless window"
+  },
+  "nb.projectSettings.appWindowControlsHelp": {
+    "message": "If checked, the window will not have a header bar."
+  },
+  "nb.projectSettings.appWindowIcon": {
+    "message": "Page icon"
+  },
+  "nb.projectSettings.appWindowIconHelp": {
+    "message": "The icon used for the project app/page."
+  },
+  "nb.projectSettings.appWindowMode": {
+    "message": "Initial window size"
+  },
+  "nb.projectSettings.appWindowModeHelp": {
+    "message": "Controls the initial size of the window."
+  },
+  "nb.projectSettings.appWindowTitle": {
+    "message": "Page title:"
+  },
+  "nb.projectSettings.appWindowTitleHelp": {
+    "message": "The title of the page or window of packaged project. If left blank, the project title will be used."
+  },
+  "nb.projectSettings.appearanceAccent": {
+    "message": "Accent color"
+  },
+  "nb.projectSettings.appearanceAccentHelp": {
+    "message": "The color of active/hovered controls, the ask prompt, and context menus"
+  },
+  "nb.projectSettings.appearanceBackground": {
+    "message": "Background color"
+  },
+  "nb.projectSettings.appearanceBackgroundHelp": {
+    "message": "The color of the background of the packaged project window."
+  },
+  "nb.projectSettings.appearanceForeground": {
+    "message": "Foreground color"
+  },
+  "nb.projectSettings.appearanceForegroundHelp": {
+    "message": "The color of the progress bar, some icons, and some text."
+  },
+  "nb.projectSettings.autoplay": {
+    "message": "Start project automatically"
+  },
+  "nb.projectSettings.autoplayHelp": {
+    "message": "If checked, the project will start immediately upon opening the window/page. If unchecked, a big green flag will appear."
+  },
+  "nb.projectSettings.bakeExtensions": {
+    "message": "Bake extensions"
+  },
+  "nb.projectSettings.bakeExtensionsHelp": {
+    "message": "If checked, NitroBolt will try to embed a cached copy of custom extensions instead of downloading them each time the project is run."
+  },
+  "nb.projectSettings.closeWhenStopped": {
+    "message": "Close window when project stops"
+  },
+  "nb.projectSettings.closeWhenStoppedHelp": {
+    "message": "Closes the project window when the project finishes running."
+  },
+  "nb.projectSettings.cloudHost": {
+    "message": "Cloud host:"
+  },
+  "nb.projectSettings.cloudHostHelp": {
+    "message": "The WebSocket URL to connect to for cloud variables."
+  },
+  "nb.projectSettings.cloudMode": {
+    "message": "Mode"
+  },
+  "nb.projectSettings.cloudMode.advanced": {
+    "message": "Advanced"
+  },
+  "nb.projectSettings.cloudMode.ignore": {
+    "message": "Ignore"
+  },
+  "nb.projectSettings.cloudMode.local": {
+    "message": "Store in local storage"
+  },
+  "nb.projectSettings.cloudMode.ws": {
+    "message": "Connect to cloud variable server"
+  },
+  "nb.projectSettings.cloudModeHelp1": {
+    "message": "\"Connect to cloud variable server\" syncs variables with other users."
+  },
+  "nb.projectSettings.cloudModeHelp2": {
+    "message": "\"Store in local storage\" stores variables on each user's computer and restores them when the project is opened. If a user has multiple windows/tabs of the project open, changes will sync between those windows."
+  },
+  "nb.projectSettings.cloudModeHelp3": {
+    "message": "\"Ignore\" treats cloud variables like normal variables."
+  },
+  "nb.projectSettings.cloudModeHelp4": {
+    "message": "\"Advanced\" uses a different mode for each variable, so some variables can sync with other users but others can be stored locally, for example."
+  },
+  "nb.projectSettings.cloudSettings": {
+    "message": "Cloud",
+    "description": "Section title for project cloud settings"
+  },
+  "nb.projectSettings.controlsFullscreen": {
+    "message": "Show full screen button in controls"
+  },
+  "nb.projectSettings.controlsFullscreenHelp": {
+    "message": "Whether to show the full screen button in the project controls."
+  },
+  "nb.projectSettings.controlsGreenFlag": {
+    "message": "Show green flag button in controls"
+  },
+  "nb.projectSettings.controlsGreenFlagHelp": {
+    "message": "Whether to show the green flag in the project controls."
+  },
+  "nb.projectSettings.controlsPause": {
+    "message": "Show pause button in controls"
+  },
+  "nb.projectSettings.controlsPauseHelp": {
+    "message": "Whether to show the pause button in the project controls."
+  },
+  "nb.projectSettings.controlsStopAll": {
+    "message": "Show stop button in controls"
+  },
+  "nb.projectSettings.controlsStopAllHelp": {
+    "message": "Whether to show the stop button in the project controls."
+  },
+  "nb.projectSettings.cursor": {
+    "message": "Cursor type"
+  },
+  "nb.projectSettings.cursor.custom": {
+    "message": "Custom cursor"
+  },
+  "nb.projectSettings.cursor.none": {
+    "message": "No cursor"
+  },
+  "nb.projectSettings.cursor.normal": {
+    "message": "Normal cursor"
+  },
+  "nb.projectSettings.cursorCenter": {
+    "message": "Cursor center:"
+  },
+  "nb.projectSettings.cursorCenterHelp": {
+    "message": "Changes the center coordinates of the custom cursor."
+  },
+  "nb.projectSettings.cursorHelp": {
+    "message": "The type of cursor users will have on the project."
+  },
+  "nb.projectSettings.cursorImage": {
+    "message": "Cursor image"
+  },
+  "nb.projectSettings.cursorImageHelp": {
+    "message": "The custom cursor users will have on the project."
+  },
+  "nb.projectSettings.customCss": {
+    "message": "Custom CSS"
+  },
+  "nb.projectSettings.customCssHelp": {
+    "message": "Use custom CSS in the project window/page."
+  },
+  "nb.projectSettings.customJs": {
+    "message": "Custom JS"
+  },
+  "nb.projectSettings.customJsHelp": {
+    "message": "Use custom JS in the project window/page."
+  },
+  "nb.projectSettings.escapeBehavior": {
+    "message": "Escape behavior"
+  },
+  "nb.projectSettings.escapeBehavior.exitOnly": {
+    "message": "Close window"
+  },
+  "nb.projectSettings.escapeBehavior.nothing": {
+    "message": "Do nothing"
+  },
+  "nb.projectSettings.escapeBehavior.unFullscreenOnly": {
+    "message": "Leave full screen only"
+  },
+  "nb.projectSettings.escapeBehavior.unFullscreenOrExit": {
+    "message": "Leave full screen or close window"
+  },
+  "nb.projectSettings.escapeBehaviorHelp": {
+    "message": "Controls what happens when the escape key is pressed while the project window is focused."
+  },
+  "nb.projectSettings.extensionPermissions": {
+    "message": "Extension permissions"
+  },
+  "nb.projectSettings.extensionPermissions.allowAll": {
+    "message": "Allow all without asking"
+  },
+  "nb.projectSettings.extensionPermissions.ask": {
+    "message": "Ask the user when requested"
+  },
+  "nb.projectSettings.extensionPermissionsHelp": {
+    "message": "Whether to allow all extensions or ask the user for permission first."
+  },
+  "nb.projectSettings.fileInput.none": {
+    "message": "No file selected.",
+    "description": "Appears in a file selector when no file is selected."
+  },
+  "nb.projectSettings.fileInput.remove": {
+    "message": "Remove file",
+    "description": "Appears as an option in a file selector when a file is selected."
+  },
+  "nb.projectSettings.gamepad": {
+    "message": "Support USB or Bluetooth gamepads/controllers"
+  },
+  "nb.projectSettings.gamepadHelp": {
+    "message": "Allows users to connect gamepads/controllers and use them with your project."
+  },
+  "nb.projectSettings.inputSettings": {
+    "message": "Input",
+    "description": "Section title for project input settings"
+  },
+  "nb.projectSettings.loadingScreenImage": {
+    "message": "Loading screen image"
+  },
+  "nb.projectSettings.loadingScreenImageHelp": {
+    "message": "An image displayed during project loading."
+  },
+  "nb.projectSettings.loadingScreenImageMode": {
+    "message": "Make image fill screen"
+  },
+  "nb.projectSettings.loadingScreenImageModeHelp": {
+    "message": "If checked, the loading screen image will fill the window instead of displaying at regular size."
+  },
+  "nb.projectSettings.loadingScreenProgressBar": {
+    "message": "Show progress bar"
+  },
+  "nb.projectSettings.loadingScreenProgressBarHelp": {
+    "message": "Shows a progress bar in the center of the screen while the project loads."
+  },
+  "nb.projectSettings.loadingScreenText": {
+    "message": "Loading screen text:"
+  },
+  "nb.projectSettings.loadingScreenTextHelp": {
+    "message": "Text that displays while the project loads."
+  },
+  "nb.projectSettings.maxTextureDimension": {
+    "message": "Increase maximum vector costume resolution"
+  },
+  "nb.projectSettings.maxTextureDimensionHelp": {
+    "message": "Increases maximum costume resolution to make large costumes look better. This may increase memory use and cause crashes."
+  },
+  "nb.projectSettings.monitorsEditableLists": {
+    "message": "Editable lists"
+  },
+  "nb.projectSettings.monitorsEditableListsHelp": {
+    "message": "Allows viewers of the project to add, edit, and remove items from lists via monitors."
+  },
+  "nb.projectSettings.monitorsListColor": {
+    "message": "List color"
+  },
+  "nb.projectSettings.monitorsListColorHelp": {
+    "message": "The color of list monitors."
+  },
+  "nb.projectSettings.monitorsVariableColor": {
+    "message": "Variable color"
+  },
+  "nb.projectSettings.monitorsVariableColorHelp": {
+    "message": "The color of variable monitors."
+  },
+  "nb.projectSettings.packageDisclaimer": {
+    "message": "These settings only apply once the project is packaged."
+  },
+  "nb.projectSettings.packagedRuntime": {
+    "message": "Packaged runtime"
+  },
+  "nb.projectSettings.packagedRuntimeHelp": {
+    "message": "Removes raw asset data after loading to save RAM."
+  },
+  "nb.projectSettings.playerSettings": {
+    "message": "Player",
+    "description": "Section title for project player settings"
+  },
+  "nb.projectSettings.pointerlock": {
+    "message": "Lock mouse cursor"
+  },
+  "nb.projectSettings.pointerlockHelp": {
+    "message": "If checked, the mouse cursor will always be locked. Use the Pointerlock extension to use it ephemerally."
+  },
+  "nb.projectSettings.projectId": {
+    "message": "Project ID:"
+  },
+  "nb.projectSettings.projectIdHelp": {
+    "message": "Used when connecting to a cloud variable server and storing local cloud variables."
+  },
+  "nb.projectSettings.resizeMode": {
+    "message": "Resize mode"
+  },
+  "nb.projectSettings.resizeModeHelp": {
+    "message": "Controls the behavior of the stage when the window/page is resized."
+  },
+  "nb.projectSettings.richPresenceOnError": {
+    "message": "If there is an error initializing Rich Presence,"
+  },
+  "nb.projectSettings.richPresenceOnErrorHelp": {
+    "message": "Choose what happens if Rich Presence fails to initialize."
+  },
+  "nb.projectSettings.richPresenceSettings": {
+    "message": "Rich Presence",
+    "description": "Section title for rich presence settings"
+  },
+  "nb.projectSettings.runtimeSettings": {
+    "message": "Runtime",
+    "description": "Section title for project runtime settings"
+  },
+  "nb.projectSettings.specialCloudBehaviors": {
+    "message": "Special cloud behaviors"
+  },
+  "nb.projectSettings.stageSizeMode.dynamicResize": {
+    "message": "Dynamically resize size to match window size (experimental)"
+  },
+  "nb.projectSettings.stageSizeMode.integerScale": {
+    "message": "Scale by whole-number multiples and center the stage"
+  },
+  "nb.projectSettings.stageSizeMode.integerScaleExtend": {
+    "message": "Scale by whole-number multiples, then extend the stage to fill the screen (experimental)"
+  },
+  "nb.projectSettings.stageSizeMode.preserveRatio": {
+    "message": "Preserve aspect ratio"
+  },
+  "nb.projectSettings.stageSizeMode.stretch": {
+    "message": "Stretch stage to fill screen without changing actual size (experimental)"
+  },
+  "nb.projectSettings.steamworksAppId": {
+    "message": "Steamworks App ID:"
+  },
+  "nb.projectSettings.steamworksAppIdHelp": {
+    "message": "The ID of the Steamworks app this project is connected to. Use 480 for testing with the Steamworks demo game."
+  },
+  "nb.projectSettings.steamworksOnError": {
+    "message": "If there is an error initializing Steamworks,"
+  },
+  "nb.projectSettings.steamworksOnError.error": {
+    "message": "Show an error and exit"
+  },
+  "nb.projectSettings.steamworksOnError.nothing": {
+    "message": "Do nothing"
+  },
+  "nb.projectSettings.steamworksOnError.warning": {
+    "message": "Show a warning and continue"
+  },
+  "nb.projectSettings.steamworksOnErrorHelp": {
+    "message": "Choose what happens if Steamworks fails to initialize."
+  },
+  "nb.projectSettings.steamworksSettings": {
+    "message": "Steamworks",
+    "description": "Section title for Steamworks settings"
+  },
+  "nb.projectSettings.title": {
+    "message": "Project Settings",
+    "description": "Title of settings modal"
+  },
+  "nb.projectSettings.unsafeCloudBehaviors": {
+    "message": "Unsafe cloud behaviors"
+  },
+  "nb.projectSettings.unsafeCloudBehaviorsHelp": {
+    "message": "Unsafe cloud behaviors allows the packaged project to execute arbitrary code outside of the sandbox that projects are typically executed in. Depending on the environment you're packaging for, this grants projects full control over your computer."
+  },
+  "nb.projectSettings.username": {
+    "message": "Username:"
+  },
+  "nb.projectSettings.usernameHelp": {
+    "message": "Each \"#\" gets replaced with a random number. This is only used in packaged projects."
+  },
+  "nb.projectSettings.windowAndStage": {
+    "message": "Window & Stage",
+    "description": "Project settings window section"
+  },
+  "nb.projectSettings.windowMode.fullscreen": {
+    "message": "Full screen"
+  },
+  "nb.projectSettings.windowMode.maximize": {
+    "message": "Maximized"
+  },
+  "nb.projectSettings.windowMode.window": {
+    "message": "Windowed"
   },
   "nb.rightChannel": {
     "message": "Right Channel",
