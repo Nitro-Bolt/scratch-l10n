@@ -90,7 +90,7 @@ const pullTranslations = async function () {
     try {
         await batchMap(allFiles, CONCURRENCY_LIMIT, getLocaleData);
     } catch (err) {
-        console.error(err); // eslint-disable-line no-console
+        console.error(err);
         process.exit(1);
     }
 };

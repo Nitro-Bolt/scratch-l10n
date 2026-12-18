@@ -6,8 +6,6 @@ import {txPull, txGetResourceStatistics} from '../lib/transifex';
 import {supportedLocales, scratchToTransifex} from './tw-locales';
 import {batchMap} from '../lib/batch.js';
 
-/* eslint-disable valid-jsdoc */
-
 const PROJECT = 'turbowarp';
 const CONCURRENCY_LIMIT = 36;
 const SOURCE_LOCALE = 'en';

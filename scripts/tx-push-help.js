@@ -76,7 +76,7 @@ const txPushResource = async (name, articles, type) => {
  * @return {Promise}            flattened list of folders
  */
 const getFolders = async (categories) => {
-    let categoryFolders = await Promise.all( // eslint-disable-line no-undef
+    let categoryFolders = await Promise.all(
         categories.map(category => FD.listFolders(category))
     );
     return [].concat(...categoryFolders);
@@ -107,12 +107,11 @@ const saveArticles = (folder) => {
         });
 };
 const getArticles = async (folders) => {
-    return Promise.all(folders.map(folder => saveArticles(folder))); // eslint-disable-line no-undef
+    return Promise.all(folders.map(folder => saveArticles(folder)));
 };
 
 const syncSources = async () => {
-    let status = 0;
-    status = await FD.listCategories()
+    const status = await FD.listCategories()
         .then(json => {
             // save category names for translation
             for (let cat of json.values()) {

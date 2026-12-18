@@ -42,7 +42,7 @@ const validate = (locale, callback) => {
 
 async.each(Object.keys(locales), validate, function (err) {
     if (err) {
-        console.error(err); // eslint-disable-line no-console
+        console.error(err);
         process.exit(1);
     }
 });

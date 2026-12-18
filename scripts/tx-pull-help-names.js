@@ -25,7 +25,7 @@ if (!process.env.TX_TOKEN || !process.env.FRESHDESK_TOKEN || args.length > 0) {
 const {getInputs, saveItem, localizeNames} = require('./help-utils.js');
 
 getInputs()
-    .then(([languages, folders, names]) => { // eslint-disable-line no-unused-vars
+    .then(([languages, folders, names]) => {
         process.stdout.write('Process Category and Folder Names pulled from Transifex\n');
         return names.map(item => saveItem(item, languages, localizeNames));
     })

@@ -2,7 +2,7 @@
 /.tx
 # dotfiles
 .babelrc
-.eslint*
+/eslint.config.mjs
 .jshintrc
 .npmignore
 .travis.yml

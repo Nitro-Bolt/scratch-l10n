@@ -57,7 +57,7 @@ const validateResource = (resource, callback) => {
 
 async.each(RESOURCES, validateResource, function (err) {
     if (err) {
-        console.error(err); // eslint-disable-line no-console
+        console.error(err);
         process.exit(1);
     }
 });

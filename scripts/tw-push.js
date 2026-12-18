@@ -4,8 +4,6 @@ import fs from 'node:fs';
 import pathUtil from 'node:path';
 import {txPush} from '../lib/transifex.js';
 
-/* eslint-disable valid-jsdoc */
-
 /**
  * @param {string} path
  * @returns {boolean}

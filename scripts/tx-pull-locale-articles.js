@@ -32,7 +32,7 @@ if (locale === '-d') {
 const saveFn = debug ? debugFolder : localizeFolder;
 
 getInputs()
-    .then(([languages, folders, names]) => { // eslint-disable-line no-unused-vars
+    .then(([languages, folders, names]) => {
         process.stdout.write('Processing articles pulled from Transifex\n');
         return folders.map(item => saveItem(item, [locale], saveFn));
     })

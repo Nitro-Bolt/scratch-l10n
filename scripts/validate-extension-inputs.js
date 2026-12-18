@@ -46,7 +46,7 @@ const validateExtensionInputs = (translationData, locale) => {
                 );
             } catch (err) {
                 numLocaleErrors++;
-                console.error(err.message + '\n'); // eslint-disable-line no-console
+                console.error(err.message + '\n');
             }
         }
     }
@@ -66,7 +66,7 @@ const validate = (locale, callback) => {
         try {
             validateExtensionInputs(data, locale);
         } catch (error) {
-            console.error(error.message + '\n'); // eslint-disable-line no-console
+            console.error(error.message + '\n');
         }
 
         callback();
@@ -75,12 +75,12 @@ const validate = (locale, callback) => {
 
 async.each(Object.keys(locales), validate, function (err) {
     if (err) {
-        console.error(err); // eslint-disable-line no-console
+        console.error(err);
         process.exit(1);
     }
 
     if (numTotalErrors > 0) {
-        console.error(`${numTotalErrors} total extension input error(s)`); // eslint-disable-line no-console
+        console.error(`${numTotalErrors} total extension input error(s)`);
         process.exit(1);
     }
 });

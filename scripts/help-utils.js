@@ -49,7 +49,7 @@ exports.getInputs = async () => {
     const names = resources.filter(resource => resource.i18n_type === 'KEYVALUEJSON');
     // ignore the yaml type because it's not possible to update via API
 
-    return Promise.all([languages, folders, names]); // eslint-disable-line no-undef
+    return Promise.all([languages, folders, names]);
 };
 
 /**
@@ -186,10 +186,10 @@ const BATCH_SIZE = 2;
  */
 exports.saveItem = async (item, languages, saveFn) => {
     const saveLanguages = languages.filter(l => l !== 'en'); // exclude English from update
-    let batchedPromises = Promise.resolve(); // eslint-disable-line no-undef
+    let batchedPromises = Promise.resolve();
     for (let i = 0; i < saveLanguages.length; i += BATCH_SIZE) {
         batchedPromises = batchedPromises
-            .then(() => Promise.all( // eslint-disable-line
+            .then(() => Promise.all(
                 saveLanguages.slice(i, i + BATCH_SIZE).map(l => saveFn(item, l))
             ))
             .catch(err => {
