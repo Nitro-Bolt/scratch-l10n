@@ -1,107 +1,55 @@
 #!/usr/bin/env node
 
-/*
-Generates locales/<component>-msgs.js for each component (gui, etc) from  the
-current translation files for each language for that component
-
-Translation files are expected to be in Chrome i18n json format:
-'''
-{
-    "message.id": {
-        "message": "The translated text",
-        "description": "Tips for translators"
-    },
-    ...
-}
-'''
-They are named by locale, for example: 'fr.json' or 'zh-cn.json'
-
-Converts the collection of translation files to a single set of messages.
-Example output:
-'''
-{
-  "en": {
-    "action.addBackdrop": "Add Backdrop",
-    "action.addCostume": "Add Costume",
-    "action.recordSound": "Record Sound",
-    "action.addSound": "Add Sound"
-  },
-  "fr": {
-    "action.addSound": "Ajouter Son",
-    "action.addCostume": "Ajouter Costume",
-    "action.addBackdrop": "Ajouter Arrière-plan",
-    "action.recordSound": "Enregistrement du Son"
-  }
-}
-'''
-NOTE: blocks messages are plain key-value JSON files
-
-Missing locales are ignored, react-intl will use the default messages for them.
- */
-import * as fs from 'fs';
-import * as path from 'path';
-import {sync as mkdirpSync} from 'mkdirp';
-import defaultsDeep from 'lodash.defaultsdeep';
+import fs from 'node:fs';
+import pathUtil from 'node:path';
 import locales from '../src/supported-locales.js';
-import allUsedIds from './tw-all-used-ids.json';
+import allUsedIds from './tw-all-used-ids.json' with {type: 'json'};
 
-const MSGS_DIR = './locales/';
-mkdirpSync(MSGS_DIR);
-let missingLocales = [];
+const root = pathUtil.join(import.meta.dirname, '..');
+const outputDirectory = pathUtil.join(root, 'locales');
+const usedIds = new Set(allUsedIds);
+const missingLocales = [];
 
-const combineJson = (component) => {
-    return Object.keys(locales).reduce((collection, lang) => {
+const readComponent = component => {
+    const result = {};
+    for (const locale of Object.keys(locales)) {
         try {
-            let langData = JSON.parse(
-                fs.readFileSync(path.resolve('editor', component, lang + '.json'), 'utf8')
+            const messages = JSON.parse(
+                fs.readFileSync(pathUtil.join(root, 'editor', component, `${locale}.json`), 'utf8')
             );
-            // TW: Remove messages that we don't use.
-            for (const key of Object.keys(langData)) {
-                if (!allUsedIds.includes(key)) {
-                    delete langData[key];
+            for (const id of Object.keys(messages)) {
+                if (!usedIds.has(id)) {
+                    delete messages[id];
                 }
             }
-            collection[lang] = langData;
+            result[locale] = messages;
         } catch (e) {
-            missingLocales.push(component + ':' + lang + '\n');
+            missingLocales.push(`${component}:${locale}`);
         }
-        return collection;
-    }, {});
+    }
+    return result;
 };
 
-// generate the blocks messages: files are plain key-value JSON
-let blocksMessages = combineJson('blocks');
-let blockData =
-    '// GENERATED FILE:\n' +
-    'export default ' +
-    JSON.stringify(blocksMessages, null, 2) +
-    ';\n';
+const editorMessages = {};
+for (const component of ['interface', 'extensions', 'paint-editor']) {
+    for (const [locale, messages] of Object.entries(readComponent(component))) {
+        editorMessages[locale] ??= {};
+        for (const [id, message] of Object.entries(messages)) {
+            if (!Object.hasOwn(editorMessages[locale], id)) {
+                editorMessages[locale][id] = message;
+            }
+        }
+    }
+}
 
-fs.writeFileSync(MSGS_DIR + 'blocks-msgs.js', blockData);
-
-// generate messages for gui components - all files are plain key-value JSON
-let components = ['interface', 'extensions', 'paint-editor'];
-let editorMsgs = {};
-components.forEach((component) => {
-    let messages = combineJson(component);
-    let data =
-        '// GENERATED FILE:\n' +
-        'export default ' +
-        JSON.stringify(messages, null, 2) +
-        ';\n';
-    fs.writeFileSync(MSGS_DIR + component + '-msgs.js', data);
-    defaultsDeep(editorMsgs, messages);
-});
-
-// generate combined editor-msgs file
-let editorData =
-    '// GENERATED FILE:\n' +
-    'export default ' +
-    JSON.stringify(editorMsgs, null, 2) +
-    ';\n';
-fs.writeFileSync(MSGS_DIR + 'editor-msgs.js', editorData);
+fs.rmSync(outputDirectory, {recursive: true, force: true});
+fs.mkdirSync(outputDirectory);
+fs.writeFileSync(
+    pathUtil.join(outputDirectory, 'editor-msgs.js'),
+    `// GENERATED FILE:\nexport default ${JSON.stringify(editorMessages, null, 2)};\n`
+);
 
 if (missingLocales.length > 0) {
-    process.stdout.write('missing locales:\n' + missingLocales.toString());
+    console.log(`missing locales:\n${missingLocales.join('\n')}`);
     process.exit(1);
 }

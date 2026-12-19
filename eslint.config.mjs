@@ -4,7 +4,6 @@ import globals from 'globals';
 
 export default defineConfig(
     globalIgnores([
-        'dist/',
         'locales/',
         'src/locale-data/'
     ]),
@@ -23,17 +22,9 @@ export default defineConfig(
     },
 
     {
-        files: ['*.js'],
+        files: ['*.{js,mjs}'],
         languageOptions: {
-            sourceType: 'commonjs',
             globals: globals.node
-        }
-    },
-    {
-        files: ['**/*.mjs'],
-        languageOptions: {
-            sourceType: 'module',
-            globals: globals.nodeBuiltin
         }
     },
 

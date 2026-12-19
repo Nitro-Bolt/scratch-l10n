@@ -1,4 +1,4 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env node
 
 import fs from 'node:fs';
 import pathUtil from 'node:path';
@@ -41,9 +41,9 @@ const recursiveReadDirectory = (directory) => {
     return result;
 };
 
-const scratchGui = pathUtil.join(__dirname, '..', '..', 'scratch-gui');
+const scratchGui = pathUtil.join(import.meta.dirname, '..', '..', 'scratch-gui');
 const scratchGuiTranslations = pathUtil.join(scratchGui, 'translations');
-const scratchVm = pathUtil.join(__dirname, '..', '..', 'scratch-vm');
+const scratchVm = pathUtil.join(import.meta.dirname, '..', '..', 'scratch-vm');
 if (!isDirectorySync(scratchGui)) throw new Error('Cannot find scratch-gui');
 if (!isDirectorySync(scratchGuiTranslations)) throw new Error('Cannot find scratch-gui translations');
 if (!isDirectorySync(scratchVm)) throw new Error('Cannot find scratch-vm');
@@ -141,7 +141,7 @@ const allMessages = {
 
 const allMessageIds = Object.keys(allMessages).sort();
 fs.writeFileSync(
-    pathUtil.join(__dirname, 'tw-all-used-ids.json'),
+    pathUtil.join(import.meta.dirname, 'tw-all-used-ids.json'),
     JSON.stringify(allMessageIds, null, 4)
 );
 

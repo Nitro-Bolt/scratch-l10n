@@ -1,9 +1,9 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env node
 
 import pathUtil from 'node:path';
 import fs from 'node:fs';
-import {txPull, txGetResourceStatistics} from '../lib/transifex';
-import {supportedLocales, scratchToTransifex} from './tw-locales';
+import {txPull, txGetResourceStatistics} from '../lib/transifex.js';
+import {supportedLocales, scratchToTransifex} from './tw-locales.js';
 import {batchMap} from '../lib/batch.js';
 
 const PROJECT = 'turbowarp';
@@ -216,7 +216,7 @@ const generateSmallestLocaleNamesMap = messages => {
 };
 
 const pullGui = async () => {
-    const scratchGui = pathUtil.join(__dirname, '../../scratch-gui');
+    const scratchGui = pathUtil.join(import.meta.dirname, '../../scratch-gui');
     if (!isDirectorySync(scratchGui)) {
         console.log('Skipping editor; could not find scratch-gui.');
         return;
@@ -233,7 +233,7 @@ const pullGui = async () => {
 };
 
 const pullPackager = async () => {
-    const packager = pathUtil.join(__dirname, '../../packager');
+    const packager = pathUtil.join(import.meta.dirname, '../../packager');
     if (!isDirectorySync(packager)) {
         console.log('Skipping packager; could not find packager.');
         return;
@@ -271,7 +271,7 @@ const pullPackager = async () => {
 };
 
 const pullDesktop = async () => {
-    const desktop = pathUtil.join(__dirname, '../../turbowarp-desktop');
+    const desktop = pathUtil.join(import.meta.dirname, '../../turbowarp-desktop');
     if (!isDirectorySync(desktop)) {
         console.log('Skipping desktop; could not find turbowarp-desktop.');
         return;
@@ -314,7 +314,7 @@ const pullDesktop = async () => {
 };
 
 const pullExtensions = async () => {
-    const extensions = pathUtil.join(__dirname, '../../extensions');
+    const extensions = pathUtil.join(import.meta.dirname, '../../extensions');
     if (!isDirectorySync(extensions)) {
         console.log('Skipping extensions; could not find extensions.');
         return;

@@ -1,4 +1,4 @@
-import vanillaLocales, {localeMap} from '../src/supported-locales';
+import vanillaLocales, {localeMap} from '../src/supported-locales.js';
 
 const SKIP_LOCALES = [
     // For es-419, we just use normal Spanish
