@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 
-const fs = require('node:fs');
-const path = require('node:path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 const source = path.resolve(
-    __dirname,
+    import.meta.dirname,
     '../../scratch-gui/src/lib/tw-translations/generated-translations.json'
 );
-const destination = path.resolve(__dirname, '../turbowarp-translations.json');
+const destination = path.resolve(import.meta.dirname, '../turbowarp-translations.json');
 
 if (!fs.existsSync(source)) {
     throw new Error(`Cannot find TurboWarp translations at ${source}`);

@@ -13,7 +13,7 @@ separate `overrides` directory and are merged on top when the package builds.
 pnpm install --frozen-lockfile
 ```
 
-The package builds its generated `locales` and `dist` files through its
+The package generates its `locales` modules through its
 `prepare` lifecycle script when installed from GitHub. Pin production consumers
 to a commit SHA for reproducible installs.
 
@@ -24,7 +24,7 @@ pnpm test
 pnpm build
 ```
 
-Generated files are written to `locales` and `dist`.
+Generated files are written to `locales`.
 
 ## Translation layers
 
@@ -36,6 +36,9 @@ The package applies translations in this order:
 
 NitroBolt entries take precedence when the same message ID exists in more than
 one layer. See `overrides/README.md` for the overlay layout.
+
+Scratch Blocks supplies the base block catalog. `locales/blocks-msgs.js`
+contains NitroBolt's block messages to apply to that catalog.
 
 ## Updating upstream strings
 
@@ -68,9 +71,9 @@ pnpm transifex:pull
 pnpm transifex:push
 ```
 
-`pnpm transifex:push` first runs each sibling repository's existing source
-extractor. It writes only NitroBolt additions to `sources`: `nb.*` messages from
-GUI and VM, plus Paint and Blocks messages that differ from the Scratch catalog.
+`pnpm transifex:push` first extracts messages from the checked-out sibling
+repositories. It writes NitroBolt additions and intentional replacements to
+`sources` and refreshes the tracked NitroBolt block IDs from Scratch Blocks.
 Those source files are the only content uploaded to NitroBolt's Transifex.
 
 The token can instead be stored in the ignored `.tx_token` file. Pulled

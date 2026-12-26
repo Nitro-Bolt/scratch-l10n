@@ -1,174 +1,66 @@
 #!/usr/bin/env node
 
-/*
-Generates locales/<component>-msgs.js for each component (gui, etc) from  the
-current translation files for each language for that component
-
-Translation files are expected to be in Chrome i18n json format:
-'''
-{
-    "message.id": {
-        "message": "The translated text",
-        "description": "Tips for translators"
-    },
-    ...
-}
-'''
-They are named by locale, for example: 'fr.json' or 'zh-cn.json'
-
-Converts the collection of translation files to a single set of messages.
-Example output:
-'''
-{
-  "en": {
-    "action.addBackdrop": "Add Backdrop",
-    "action.addCostume": "Add Costume",
-    "action.recordSound": "Record Sound",
-    "action.addSound": "Add Sound"
-  },
-  "fr": {
-    "action.addSound": "Ajouter Son",
-    "action.addCostume": "Ajouter Costume",
-    "action.addBackdrop": "Ajouter Arrière-plan",
-    "action.recordSound": "Enregistrement du Son"
-  }
-}
-'''
-NOTE: blocks messages are plain key-value JSON files
-
-Missing locales are ignored, react-intl will use the default messages for them.
- */
-import * as fs from 'fs';
-import * as path from 'path';
-import {sync as mkdirpSync} from 'mkdirp';
-import defaultsDeep from 'lodash.defaultsdeep';
+import fs from 'node:fs';
+import path from 'node:path';
 import locales from '../src/supported-locales.js';
-import allUsedIds from './tw-all-used-ids.json';
-import intentionalOverrides from './intentional-overrides.json';
+import {blockPlaceholders, components, messageText, readJson, root} from '../lib/catalogs.js';
+import allUsedIds from './tw-all-used-ids.json' with {type: 'json'};
+import intentionalOverrides from './intentional-overrides.json' with {type: 'json'};
 
-const MSGS_DIR = './locales/';
-const TURBOWARP_TRANSLATIONS = './turbowarp-translations.json';
-const OVERRIDES_DIR = './overrides/editor/';
-const SOURCES_DIR = './sources/';
-mkdirpSync(MSGS_DIR);
-let missingLocales = [];
-const turbowarpTranslations = JSON.parse(fs.readFileSync(TURBOWARP_TRANSLATIONS, 'utf8'));
+const outputDirectory = path.join(root, 'locales');
+const usedIds = new Set(allUsedIds);
+const turboWarp = readJson(path.join(root, 'turbowarp-translations.json'));
 
-const readLayer = (directory, component, lang) => {
-    const layerPath = path.resolve(directory, component, lang + '.json');
-    try {
-        return JSON.parse(fs.readFileSync(layerPath, 'utf8'));
-    } catch (error) {
-        if (error.code === 'ENOENT') {
-            return {};
-        }
-        throw error;
-    }
-};
-
-const readTurboWarpTranslations = (component, lang) => {
-    if (component !== 'interface') {
-        return {};
-    }
-    return turbowarpTranslations[lang.toLowerCase()] || {};
-};
-
-const readNitroBoltSources = (component, lang) => {
-    if (lang !== 'en') return {};
-    const source = readLayer(SOURCES_DIR, '', component);
-    const messages = {};
-    for (const id of Object.keys(source)) {
-        messages[id] = typeof source[id] === 'string' ? source[id] : source[id].message;
-    }
-    return messages;
-};
-
-const blockPlaceholders = message => (String(message).match(/%\d+/g) || []).sort().join(',');
-
-const readNitroBoltOverrides = (component, lang) => {
-    const translations = readLayer(OVERRIDES_DIR, component, lang);
-    if (lang === 'en') return translations;
-
-    const source = readLayer(SOURCES_DIR, '', component);
-    const upstreamEnglish = readLayer('./editor/', component, 'en');
+const readComponent = component => {
+    const isBlocks = component === 'blocks';
+    const editorDirectory = path.join(root, 'editor', component);
+    const overridesDirectory = path.join(root, 'overrides', 'editor', component);
+    const source = readJson(path.join(root, 'sources', component + '.json'));
+    const upstreamEnglish = isBlocks ? {} : readJson(path.join(editorDirectory, 'en.json'));
     const replacements = intentionalOverrides[component] || {};
-    for (const id of Object.keys(translations)) {
-        const sourceEntry = source[id];
-        const sourceText = typeof sourceEntry === 'string' ? sourceEntry : sourceEntry && sourceEntry.message;
-        if (component === 'blocks' && blockPlaceholders(translations[id]) !== blockPlaceholders(sourceText)) {
-            delete translations[id];
-            continue;
-        }
-        if (translations[id] !== sourceText) continue;
 
-        const replacesTurboWarp = Object.prototype.hasOwnProperty.call(replacements, id);
-        const replacesScratch = Object.prototype.hasOwnProperty.call(upstreamEnglish, id) &&
-            upstreamEnglish[id] !== sourceText;
-        if (!replacesTurboWarp && !replacesScratch) {
-            delete translations[id];
-        }
-    }
-    return translations;
-};
+    return Object.fromEntries(Object.keys(locales).map(locale => {
+        const scratch = isBlocks ? {} : readJson(path.join(editorDirectory, locale + '.json'));
+        const messages = Object.fromEntries(Object.entries(scratch).filter(([id]) => usedIds.has(id)));
 
-const combineJson = (component) => {
-    return Object.keys(locales).reduce((collection, lang) => {
-        try {
-            let langData = JSON.parse(
-                fs.readFileSync(path.resolve('editor', component, lang + '.json'), 'utf8')
-            );
-            // TW: Remove messages that we don't use.
-            for (const key of Object.keys(langData)) {
-                if (!allUsedIds.includes(key)) {
-                    delete langData[key];
-                }
+        if (component === 'interface') {
+            Object.assign(messages, turboWarp[locale.toLowerCase()]);
+        }
+        if (locale === 'en') {
+            for (const [id, value] of Object.entries(source)) {
+                messages[id] = messageText(value);
             }
-            collection[lang] = {
-                ...langData,
-                ...readTurboWarpTranslations(component, lang),
-                ...readNitroBoltSources(component, lang),
-                ...readNitroBoltOverrides(component, lang)
-            };
-        } catch (e) {
-            missingLocales.push(component + ':' + lang + '\n');
         }
-        return collection;
-    }, {});
+        const overrides = readJson(path.join(overridesDirectory, locale + '.json'), true);
+        for (const [id, message] of Object.entries(overrides)) {
+            const english = messageText(source[id]);
+            if (typeof english !== 'string' || typeof message !== 'string') continue;
+            if (isBlocks && blockPlaceholders(message) !== blockPlaceholders(english)) continue;
+            const replacesUpstream = isBlocks || Object.hasOwn(replacements, id) ||
+                (Object.hasOwn(upstreamEnglish, id) && upstreamEnglish[id] !== english);
+            if (locale !== 'en' && message === english && !replacesUpstream) continue;
+            messages[id] = message;
+        }
+        return [locale, messages];
+    }));
 };
 
-// generate the blocks messages: files are plain key-value JSON
-let blocksMessages = combineJson('blocks');
-let blockData =
-    '// GENERATED FILE:\n' +
-    'export default ' +
-    JSON.stringify(blocksMessages, null, 2) +
-    ';\n';
+const catalogs = Object.fromEntries(components.map(component => [component, readComponent(component)]));
+const editorMessages = Object.fromEntries(Object.keys(locales).map(locale => [locale, {
+    ...catalogs['paint-editor'][locale],
+    ...catalogs.extensions[locale],
+    ...catalogs.interface[locale]
+}]));
 
-fs.writeFileSync(MSGS_DIR + 'blocks-msgs.js', blockData);
+const writeCatalog = (name, messages) => {
+    fs.writeFileSync(
+        path.join(outputDirectory, name + '-msgs.js'),
+        '// GENERATED FILE:\nexport default ' + JSON.stringify(messages, null, 2) + ';\n'
+    );
+};
 
-// generate messages for gui components - all files are plain key-value JSON
-let components = ['interface', 'extensions', 'paint-editor'];
-let editorMsgs = {};
-components.forEach((component) => {
-    let messages = combineJson(component);
-    let data =
-        '// GENERATED FILE:\n' +
-        'export default ' +
-        JSON.stringify(messages, null, 2) +
-        ';\n';
-    fs.writeFileSync(MSGS_DIR + component + '-msgs.js', data);
-    defaultsDeep(editorMsgs, messages);
-});
-
-// generate combined editor-msgs file
-let editorData =
-    '// GENERATED FILE:\n' +
-    'export default ' +
-    JSON.stringify(editorMsgs, null, 2) +
-    ';\n';
-fs.writeFileSync(MSGS_DIR + 'editor-msgs.js', editorData);
-
-if (missingLocales.length > 0) {
-    process.stdout.write('missing locales:\n' + missingLocales.toString());
-    process.exit(1);
+fs.mkdirSync(outputDirectory, {recursive: true});
+for (const [component, messages] of Object.entries(catalogs)) {
+    writeCatalog(component, messages);
 }
+writeCatalog('editor', editorMessages);

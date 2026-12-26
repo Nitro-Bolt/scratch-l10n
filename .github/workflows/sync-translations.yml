@@ -47,12 +47,12 @@ jobs:
           ref: develop
           token: ${{ secrets.AUTOMATION }}
 
-      - name: Check out scratch-blocks
+      - name: Check out scratch-blocks source
         uses: actions/checkout@v7
         with:
           repository: Nitro-Bolt/scratch-blocks
           path: scratch-blocks
-          ref: develop-builds
+          ref: develop
           token: ${{ secrets.AUTOMATION }}
 
       - name: Install pnpm
@@ -67,16 +67,9 @@ jobs:
           cache: pnpm
           cache-dependency-path: |
             scratch-l10n/pnpm-lock.yaml
-            scratch-gui/pnpm-lock.yaml
-            scratch-vm/pnpm-lock.yaml
-            scratch-paint/pnpm-lock.yaml
 
       - name: Install dependencies
-        run: |
-          pnpm --dir scratch-l10n install --frozen-lockfile
-          pnpm --dir scratch-gui install --frozen-lockfile
-          pnpm --dir scratch-vm install --frozen-lockfile
-          pnpm --dir scratch-paint install --frozen-lockfile
+        run: pnpm --dir scratch-l10n install --frozen-lockfile
 
       - name: Update TurboWarp translation snapshot
         working-directory: scratch-l10n

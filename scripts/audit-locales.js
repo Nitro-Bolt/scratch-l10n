@@ -1,12 +1,11 @@
-#!/usr/bin/env babel-node
+#!/usr/bin/env node
 
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
 
 import scratchLocales, {localeMap} from '../src/supported-locales.js';
 
-const root = path.resolve(__dirname, '..');
-const components = ['blocks', 'extensions', 'interface', 'paint-editor'];
+import {components, root} from '../lib/catalogs.js';
 const turboWarpTranslations = JSON.parse(
     fs.readFileSync(path.join(root, 'turbowarp-translations.json'), 'utf8')
 );

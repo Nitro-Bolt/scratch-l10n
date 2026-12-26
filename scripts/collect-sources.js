@@ -1,91 +1,126 @@
 #!/usr/bin/env node
 
-const childProcess = require('child_process');
-const fs = require('fs');
-const path = require('path');
+import fs from 'node:fs';
+import path from 'node:path';
+import {parse} from '@babel/parser';
+import {messageText, readJson, root} from '../lib/catalogs.js';
+import intentionalOverrides from './intentional-overrides.json' with {type: 'json'};
 
-const root = path.resolve(__dirname, '..', '..');
-const l10n = path.resolve(__dirname, '..');
-const pnpmScript = process.env.npm_execpath;
-const intentionalOverrides = require('./intentional-overrides.json');
+const workspace = path.dirname(root);
+const sourcePath = component => path.join(root, 'sources', component + '.json');
 
-if (!pnpmScript) {
-    throw new Error('Run this collector through pnpm so it can invoke sibling repository scripts.');
-}
-
-const resources = [
-    {
-        repo: 'scratch-blocks',
-        input: 'msg/json/en.json',
-        component: 'blocks',
-        skipExtraction: true
-    },
-    {
-        repo: 'scratch-vm',
-        command: 'i18n:src',
-        input: 'translations/core/en.json',
-        component: 'extensions'
-    },
-    {
-        repo: 'scratch-paint',
-        command: 'i18n:src',
-        input: 'translations/en.json',
-        component: 'paint-editor'
-    },
-    {
-        repo: 'scratch-gui',
-        input: 'translations/en.json',
-        component: 'interface',
-        prefix: 'nb.'
+const literal = node => {
+    if (node?.type === 'StringLiteral') return node.value;
+    if (node?.type === 'TemplateLiteral' && node.expressions.length === 0) {
+        return node.quasis[0].value.cooked;
     }
-];
-
-const readJson = file => JSON.parse(fs.readFileSync(file, 'utf8'));
-const messageText = entry => typeof entry === 'string' ? entry : entry.message;
-
-const runPnpm = (repoPath, args) => {
-    const isExecutable = path.extname(pnpmScript).toLowerCase() === '.exe';
-    const command = isExecutable ? pnpmScript : process.execPath;
-    const commandArgs = isExecutable ? args : [pnpmScript, ...args];
-    childProcess.execFileSync(command, commandArgs, {cwd: repoPath, stdio: 'inherit'});
+    return undefined;
 };
 
-for (const resource of resources) {
-    const repoPath = path.join(root, resource.repo);
-    process.stdout.write(`Extracting ${resource.repo} strings\n`);
-    if (resource.skipExtraction) {
-        process.stdout.write(`Using tracked ${resource.repo} English catalog\n`);
-    } else if (resource.repo === 'scratch-gui') {
-        const messagePath = path.join(repoPath, 'translations', 'messages', 'src');
-        const temporaryOutput = path.join(repoPath, 'tmp.js');
-        fs.rmSync(messagePath, {recursive: true, force: true});
-        runPnpm(repoPath, ['exec', 'babel', 'src', '--out-file', temporaryOutput]);
-        fs.rmSync(temporaryOutput, {force: true});
-        childProcess.execFileSync(process.execPath, [
-            path.join(l10n, 'scripts', 'build-i18n-src.js'),
-            messagePath,
-            path.join(repoPath, 'translations'),
-            resource.prefix
-        ], {stdio: 'inherit'});
-    } else {
-        runPnpm(repoPath, ['run', resource.command]);
+const propertyName = key => key?.type === 'Identifier' ? key.name : literal(key);
+
+const objectFields = node => Object.fromEntries(
+    (node?.properties || []).filter(property => property.type === 'ObjectProperty')
+        .map(property => [propertyName(property.key), literal(property.value)])
+);
+
+const addMessage = (messages, {id, defaultMessage, default: vmMessage, description}) => {
+    const message = defaultMessage ?? vmMessage;
+    if (typeof id !== 'string' || typeof message !== 'string') return;
+    messages[id] = description ? {message, description} : {message};
+};
+
+const visit = (node, callback) => {
+    if (!node || typeof node !== 'object') return;
+    if (Array.isArray(node)) {
+        for (const child of node) visit(child, callback);
+        return;
+    }
+    if (typeof node.type !== 'string') return;
+    callback(node);
+    for (const child of Object.values(node)) visit(child, callback);
+};
+
+export const extractMessages = (source, blocks = false) => {
+    const messages = {};
+    const {program} = parse(source, {sourceType: 'unambiguous', plugins: ['jsx']});
+
+    visit(program, node => {
+        if (blocks) {
+            const left = node.left;
+            const object = left?.object;
+            const value = literal(node.right);
+            if (node.type === 'AssignmentExpression' && left?.type === 'MemberExpression' &&
+                object?.type === 'MemberExpression' && object.object?.name === 'Blockly' &&
+                object.property?.name === 'Msg' && typeof value === 'string') {
+                messages[propertyName(left.property)] = value;
+            }
+        } else if (node.type === 'CallExpression') {
+            const name = node.callee.name ?? node.callee.property?.name;
+            if (name === 'defineMessages') {
+                for (const entry of node.arguments[0]?.properties || []) {
+                    addMessage(messages, objectFields(entry.value));
+                }
+            } else if (['defineMessage', 'formatMessage', 'maybeFormatMessage'].includes(name)) {
+                addMessage(messages, objectFields(node.arguments[0]));
+            }
+        } else if (node.type === 'JSXOpeningElement' && node.name.name === 'FormattedMessage') {
+            const fields = Object.fromEntries(node.attributes
+                .filter(attribute => attribute.type === 'JSXAttribute')
+                .map(({name, value}) => [name.name, literal(value?.expression ?? value)]));
+            addMessage(messages, fields);
+        }
+    });
+    return messages;
+};
+
+const collect = (repo, component) => {
+    const directory = path.join(workspace, repo, 'src');
+    const files = fs.globSync('**/*.{js,jsx}', {cwd: directory}).sort();
+    if (!files.length) throw new Error('No source files in ' + directory);
+
+    const messages = {};
+    for (const file of files) {
+        const filename = path.join(directory, file);
+        try {
+            Object.assign(messages, extractMessages(fs.readFileSync(filename, 'utf8')));
+        } catch (error) {
+            throw new Error('Could not extract messages from ' + filename, {cause: error});
+        }
     }
 
-    const extracted = readJson(path.join(repoPath, resource.input));
-    const upstream = readJson(path.join(l10n, 'editor', resource.component, 'en.json'));
-    const replacements = intentionalOverrides[resource.component] || {};
-    const additions = {};
+    const upstream = readJson(path.join(root, 'editor', component, 'en.json'));
+    const replacements = intentionalOverrides[component] || {};
+    const additions = Object.fromEntries(Object.entries(messages).filter(([id, value]) => {
+        if (id.startsWith('tw.')) return Object.hasOwn(replacements, id);
+        if (component === 'interface') return id.startsWith('nb.');
+        return id.startsWith('nb.') || upstream[id] !== messageText(value);
+    }));
+    return {...additions, ...replacements};
+};
 
-    for (const id of Object.keys(extracted).sort()) {
-        const text = messageText(extracted[id]);
-        if (id.startsWith('tw.') && !Object.prototype.hasOwnProperty.call(replacements, id)) continue;
-        if (!id.startsWith('nb.') && upstream[id] === text) continue;
-        additions[id] = extracted[id];
+const collectBlocks = () => {
+    const filename = path.join(workspace, 'scratch-blocks', 'msg', 'messages.js');
+    const extracted = extractMessages(fs.readFileSync(filename, 'utf8'), true);
+    // Scratch Blocks owns the base catalog. Refresh only the NitroBolt IDs tracked here.
+    const messages = readJson(sourcePath('blocks'));
+    for (const id of Object.keys(messages)) {
+        if (Object.hasOwn(extracted, id)) messages[id] = extracted[id];
     }
-    Object.assign(additions, replacements);
+    return messages;
+};
 
-    const output = path.join(l10n, 'sources', `${resource.component}.json`);
-    fs.mkdirSync(path.dirname(output), {recursive: true});
-    fs.writeFileSync(output, `${JSON.stringify(additions, null, 2)}\n`);
-    process.stdout.write(`Wrote ${Object.keys(additions).length} strings to ${path.relative(l10n, output)}\n`);
+if (import.meta.main) {
+    const sources = {
+        blocks: collectBlocks(),
+        extensions: collect('scratch-vm', 'extensions'),
+        'paint-editor': collect('scratch-paint', 'paint-editor'),
+        interface: collect('scratch-gui', 'interface')
+    };
+
+    for (const [component, messages] of Object.entries(sources)) {
+        const sorted = Object.fromEntries(Object.keys(messages).sort().map(id => [id, messages[id]]));
+        fs.writeFileSync(sourcePath(component), JSON.stringify(sorted, null, 2) + '\n');
+        console.log(component + ': ' + Object.keys(sorted).length + ' strings');
+    }
 }

@@ -18,3 +18,13 @@ jobs:
             -H "Accept: application/vnd.github.v3+json" \
             https://api.github.com/repos/Nitro-Bolt/scratch-gui/dispatches \
             -d '{"event_type":"upstream-updated","client_payload":{"source":"scratch-l10n"}}'
+
+      - name: Trigger scratch-paint update
+        env:
+          AUTOMATION_TOKEN: ${{ secrets.AUTOMATION }}
+        run: |
+          curl --fail-with-body --silent --show-error \
+            -H "Authorization: Bearer $AUTOMATION_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/Nitro-Bolt/scratch-paint/dispatches \
+            -d '{"event_type":"upstream-updated","client_payload":{"source":"scratch-l10n"}}'
