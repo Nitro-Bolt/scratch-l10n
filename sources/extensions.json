@@ -249,5 +249,9 @@
   "pen.switchPaper": {
     "message": "switch paper to [PAPER]",
     "description": "select the pen drawing layer used by pen blocks"
+  },
+  "speech.defaultWhenIHearValue": {
+    "message": "let's go",
+    "description": "The default phrase/word that, when heard, triggers the event."
   }
 }

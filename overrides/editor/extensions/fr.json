@@ -30,6 +30,7 @@
     "nb.debugger.breakpoint": "point d'arrêt",
     "nb.debugger.clearLogs": "effacer les journaux",
     "nb.debugger.cloneCount": "nombre de clones",
+    "nb.debugger.log": "[TYPE] [MESSAGE] [COLOR]",
     "nb.debugger.logType.error": "erreur",
     "nb.debugger.logType.log": "enregistrer",
     "nb.debugger.logType.warn": "avertissement",
@@ -46,6 +47,7 @@
     "nb.debugger.usedMemory": "mémoire utilisée",
     "nb.debugger.withColor": "avec la couleur [VALUE]",
     "pen.allPapers": "toutes les feuilles",
+    "pen.changePrintColorParam": "change print [TARGET] [COLOR_PARAM] by [VALUE]",
     "pen.clearPaper": "effacer feuille nommée [PAPER]",
     "pen.combinePapers": "[MODE] feuille [SOURCE] vers [DESTINATION]",
     "pen.createPaper": "créer une feuille nommée [PAPER]",
@@ -63,11 +65,13 @@
     "pen.setPaperVisibility": "[VISIBILITY] la feuille [PAPER]",
     "pen.setPrintAlignment": "définir l'alignement du texte d'impression sur [ALIGNEMENT]",
     "pen.setPrintColor": "définir la couleur d'impression de [TARGET] sur [COLOR]",
+    "pen.setPrintColorParam": "set print [TARGET] [COLOR_PARAM] to [VALUE]",
     "pen.setPrintFont": "mettre la police d'impression sur [FONT]",
     "pen.setPrintFontSize": "mettre la taille de police d'impression sur [SIZE]",
     "pen.setPrintFontWeight": "mettre l'épaisseur de police d'impression sur [WEIGHT]",
     "pen.setPrintItalic": "passer la police d'impression en italique [STATE]",
     "pen.setPrintStrokeWidth": "mettre l'épaisseur du trait d'impression sur [WIDTH]",
     "pen.setPrintWordWrap": "activer le retour à la ligne [STATE]",
-    "pen.switchPaper": "passer la feuille à [PAPER]"
+    "pen.switchPaper": "passer la feuille à [PAPER]",
+    "speech.defaultWhenIHearValue": "let's go"
 }

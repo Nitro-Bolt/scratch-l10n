@@ -7,6 +7,234 @@
     "message": "packaged",
     "description": "The link within the warning that cloud variables will not work with the editor open. 'Although you can create cloud variables, they won't work until this project is ____'."
   },
+  "nb.commandBar.categoryScaffold": {
+    "message": "{category}: {command}"
+  },
+  "nb.commandBar.hint": {
+    "message": "Search workspace or run commands"
+  },
+  "nb.commandBar.noResults": {
+    "message": "No results"
+  },
+  "nb.commandBar.showCommands": {
+    "message": "Show and Run Commands"
+  },
+  "nb.commands.blocklyCreateComment": {
+    "message": "Create Comment"
+  },
+  "nb.commands.blocklyCreateGroup": {
+    "message": "Create Group"
+  },
+  "nb.commands.blocklyZoomIn": {
+    "message": "Zoom In"
+  },
+  "nb.commands.blocklyZoomOut": {
+    "message": "Zoom Out"
+  },
+  "nb.commands.category.code": {
+    "message": "Code"
+  },
+  "nb.commands.category.git": {
+    "message": "Git"
+  },
+  "nb.commands.category.help": {
+    "message": "Help"
+  },
+  "nb.commands.category.runtime": {
+    "message": "Runtime"
+  },
+  "nb.commands.category.sprites": {
+    "message": "Sprites"
+  },
+  "nb.commands.category.view": {
+    "message": "View"
+  },
+  "nb.commands.deleteSprite": {
+    "message": "{name}: Delete"
+  },
+  "nb.commands.duplicateSprite": {
+    "message": "{name}: Duplicate"
+  },
+  "nb.commands.editorSettingsAddons": {
+    "message": "Editor Settings: Addons"
+  },
+  "nb.commands.editorSettingsCode": {
+    "message": "Editor Settings: Code"
+  },
+  "nb.commands.editorSettingsCommandBar": {
+    "message": "Editor Settings: Command Bar"
+  },
+  "nb.commands.editorSettingsDisplay": {
+    "message": "Editor Settings: Display"
+  },
+  "nb.commands.editorSettingsGeneral": {
+    "message": "Editor Settings: General"
+  },
+  "nb.commands.editorSettingsKeymap": {
+    "message": "Editor Settings: Keybinds"
+  },
+  "nb.commands.editorSettingsPaint": {
+    "message": "Editor Settings: Paint"
+  },
+  "nb.commands.editorSettingsSecurity": {
+    "message": "Editor Settings: Security"
+  },
+  "nb.commands.editorSettingsSound": {
+    "message": "Editor Settings: Sound"
+  },
+  "nb.commands.exportSprite": {
+    "message": "{name}: Export"
+  },
+  "nb.commands.focusSprite": {
+    "message": "Switch to {name}"
+  },
+  "nb.commands.focusStage": {
+    "message": "Sprites: Switch to Stage"
+  },
+  "nb.commands.getDesktop": {
+    "message": "Download NitroBolt Desktop"
+  },
+  "nb.commands.hideSprite": {
+    "message": "{name}: Hide"
+  },
+  "nb.commands.hideStage": {
+    "message": "Hide Stage"
+  },
+  "nb.commands.initGitProject": {
+    "message": "Initialize Git"
+  },
+  "nb.commands.newProject": {
+    "message": "New Project"
+  },
+  "nb.commands.newWindow": {
+    "message": "New Window"
+  },
+  "nb.commands.openAssetsTab": {
+    "message": "Assets Tab"
+  },
+  "nb.commands.openBackdropLibrary": {
+    "message": "Add Backdrop: Library"
+  },
+  "nb.commands.openCodeTab": {
+    "message": "Code Tab"
+  },
+  "nb.commands.openCommandPalette": {
+    "message": "Open Command Palette"
+  },
+  "nb.commands.openCostumeLibrary": {
+    "message": "Add Costume: Library"
+  },
+  "nb.commands.openCostumesTab": {
+    "message": "Costumes/Backdrops Tab"
+  },
+  "nb.commands.openCredits": {
+    "message": "Credits"
+  },
+  "nb.commands.openCustomAccents": {
+    "message": "Open Custom Accent Manager"
+  },
+  "nb.commands.openDebugger": {
+    "message": "Open Debugger"
+  },
+  "nb.commands.openDocs": {
+    "message": "Documentation"
+  },
+  "nb.commands.openEditorSettings": {
+    "message": "Open Editor Settings"
+  },
+  "nb.commands.openExtensionLibrary": {
+    "message": "Add Extension"
+  },
+  "nb.commands.openExtensionManager": {
+    "message": "Open Extension Manager"
+  },
+  "nb.commands.openPackager": {
+    "message": "Package Project"
+  },
+  "nb.commands.openPrivacy": {
+    "message": "Privacy Statement"
+  },
+  "nb.commands.openProject": {
+    "message": "Open Project"
+  },
+  "nb.commands.openProjectSettings": {
+    "message": "Open Project Settings"
+  },
+  "nb.commands.openRestorePoints": {
+    "message": "Open Restore Points"
+  },
+  "nb.commands.openSoundLibrary": {
+    "message": "Add Sound: Library"
+  },
+  "nb.commands.openSoundsTab": {
+    "message": "Sounds Tab"
+  },
+  "nb.commands.openSourceControl": {
+    "message": "Open Source Control"
+  },
+  "nb.commands.openSpriteLibrary": {
+    "message": "Add Sprite: Library"
+  },
+  "nb.commands.openVariablesTab": {
+    "message": "Variables Tab"
+  },
+  "nb.commands.paintSprite": {
+    "message": "Add Sprite: Paint"
+  },
+  "nb.commands.pauseProject": {
+    "message": "Pause Project"
+  },
+  "nb.commands.peekAtWorkspace": {
+    "message": "Peek at Workspace"
+  },
+  "nb.commands.projectFullScreen": {
+    "message": "Enter Project Full Screen"
+  },
+  "nb.commands.recordSound": {
+    "message": "Add Sound: Record"
+  },
+  "nb.commands.redo": {
+    "message": "Redo"
+  },
+  "nb.commands.reloadWindow": {
+    "message": "Reload Window"
+  },
+  "nb.commands.resumeProject": {
+    "message": "Resume Project"
+  },
+  "nb.commands.saveProject": {
+    "message": "Save Project"
+  },
+  "nb.commands.searchWorkspace": {
+    "message": "Find in Workspace"
+  },
+  "nb.commands.sendFeedback": {
+    "message": "Send Feedback"
+  },
+  "nb.commands.showSprite": {
+    "message": "{name}: Show"
+  },
+  "nb.commands.startProject": {
+    "message": "Start Project"
+  },
+  "nb.commands.stopProject": {
+    "message": "Stop Project"
+  },
+  "nb.commands.surpriseSprite": {
+    "message": "Add Sprite: Surprise"
+  },
+  "nb.commands.switchGitBranch": {
+    "message": "Switch Branch"
+  },
+  "nb.commands.toggleTurboMode": {
+    "message": "Toggle Turbo Mode"
+  },
+  "nb.commands.undo": {
+    "message": "Undo"
+  },
+  "nb.commands.uploadSprite": {
+    "message": "Add Sprite: Upload"
+  },
   "nb.customAccent": {
     "message": "Accent Manager",
     "description": "Menu item to open the custom accent manager"
@@ -142,6 +370,21 @@
   "nb.editorSettings.codeSection": {
     "message": "Code"
   },
+  "nb.editorSettings.commandBar": {
+    "message": "Command Bar"
+  },
+  "nb.editorSettings.commandBarCommands": {
+    "message": "Commands"
+  },
+  "nb.editorSettings.commandBarSearch": {
+    "message": "Search"
+  },
+  "nb.editorSettings.commandPrefix": {
+    "message": "Command prefix:"
+  },
+  "nb.editorSettings.commandPrefixHelp": {
+    "message": "The prefix used to show and run commands from the command bar."
+  },
   "nb.editorSettings.compactTabs": {
     "message": "Compact tabs"
   },
@@ -184,12 +427,6 @@
   "nb.editorSettings.disableCompilerHelp": {
     "message": "Disables the {APP_NAME} compiler by default. It can still be manually enabled per-project through Edit > Advanced Settings."
   },
-  "nb.editorSettings.disableInspectBlock": {
-    "message": "Disable block inspector"
-  },
-  "nb.editorSettings.disableInspectBlockHelp": {
-    "message": "Removes the Inspect Block item from the right-click context menu on blocks."
-  },
   "nb.editorSettings.displaySection": {
     "message": "Display"
   },
@@ -198,6 +435,12 @@
   },
   "nb.editorSettings.enableDebuggerHelp": {
     "message": "Enables a debugger panel and extension that allows you to inspect logs and monitor performance. The debugger contains the most functionality with the compiler disabled."
+  },
+  "nb.editorSettings.enableInspectBlock": {
+    "message": "Enable block inspector"
+  },
+  "nb.editorSettings.enableInspectBlockHelp": {
+    "message": "Adds an Inspect Block item to the right-click context menu on blocks."
   },
   "nb.editorSettings.encodingBitRate": {
     "message": "Encoding bit rate (kbps):"
@@ -219,6 +462,12 @@
   },
   "nb.editorSettings.fieldHeightHelp": {
     "message": "Controls the height of text inputs and dropdowns inside blocks, independent of overall padding."
+  },
+  "nb.editorSettings.findAllBlocks": {
+    "message": "Search bar finds all blocks"
+  },
+  "nb.editorSettings.findAllBlocksHelp": {
+    "message": "Makes the search bar look for every block in the workspace rather than just hats and data blocks."
   },
   "nb.editorSettings.fullScreenCatalogModals": {
     "message": "Full screen catalog modals"
@@ -272,77 +521,8 @@
   "nb.editorSettings.inwardSelectionHelp": {
     "message": "Requires blocks or scripts to be fully enclosed by the selection box. When disabled, touching them is enough."
   },
-  "nb.editorSettings.keymap.assetsTab": {
-    "message": "Assets tab"
-  },
-  "nb.editorSettings.keymap.blockEditor": {
-    "message": "Block Editor"
-  },
-  "nb.editorSettings.keymap.blockZoomIn": {
-    "message": "Zoom in"
-  },
-  "nb.editorSettings.keymap.blockZoomOut": {
-    "message": "Zoom out"
-  },
-  "nb.editorSettings.keymap.changeSpriteName": {
-    "message": "Change sprite name"
-  },
-  "nb.editorSettings.keymap.codeTab": {
-    "message": "Code tab"
-  },
-  "nb.editorSettings.keymap.costumeEditor": {
-    "message": "Paint"
-  },
-  "nb.editorSettings.keymap.costumesTab": {
-    "message": "Costumes tab"
-  },
-  "nb.editorSettings.keymap.createComment": {
-    "message": "Create comment"
-  },
-  "nb.editorSettings.keymap.createGroup": {
-    "message": "Create group"
-  },
-  "nb.editorSettings.keymap.file": {
-    "message": "File"
-  },
-  "nb.editorSettings.keymap.newProject": {
-    "message": "New project"
-  },
-  "nb.editorSettings.keymap.newProjectHelp": {
-    "message": "For security reasons, Ctrl+N cannot be used in browsers."
-  },
-  "nb.editorSettings.keymap.newWindow": {
-    "message": "New window"
-  },
-  "nb.editorSettings.keymap.openBackpack": {
-    "message": "Open backpack"
-  },
-  "nb.editorSettings.keymap.openDebugger": {
-    "message": "Open debugger"
-  },
-  "nb.editorSettings.keymap.openEditorSettings": {
-    "message": "Open editor settings"
-  },
-  "nb.editorSettings.keymap.openExtensionManager": {
-    "message": "Open extension manager"
-  },
-  "nb.editorSettings.keymap.openExtensions": {
-    "message": "Open extension catalog"
-  },
-  "nb.editorSettings.keymap.openGitProject": {
-    "message": "Open Git project"
-  },
-  "nb.editorSettings.keymap.openProject": {
-    "message": "Open project"
-  },
-  "nb.editorSettings.keymap.openProjectSettings": {
-    "message": "Open project settings"
-  },
-  "nb.editorSettings.keymap.openSourceControl": {
-    "message": "Open source control"
-  },
-  "nb.editorSettings.keymap.packageProject": {
-    "message": "Package project"
+  "nb.editorSettings.keybindSection": {
+    "message": "Keybinds"
   },
   "nb.editorSettings.keymap.paintBrush": {
     "message": "Brush"
@@ -382,69 +562,6 @@
   },
   "nb.editorSettings.keymap.paintUngroup": {
     "message": "Ungroup"
-  },
-  "nb.editorSettings.keymap.pauseProject": {
-    "message": "Pause project"
-  },
-  "nb.editorSettings.keymap.peekAtWorkspace": {
-    "message": "Peek at workspace"
-  },
-  "nb.editorSettings.keymap.popups": {
-    "message": "Popups"
-  },
-  "nb.editorSettings.keymap.projectControls": {
-    "message": "Project Controls"
-  },
-  "nb.editorSettings.keymap.projectFullScreen": {
-    "message": "Toggle project full screen"
-  },
-  "nb.editorSettings.keymap.redo": {
-    "message": "Redo"
-  },
-  "nb.editorSettings.keymap.save": {
-    "message": "Save project"
-  },
-  "nb.editorSettings.keymap.soundsTab": {
-    "message": "Sounds tab"
-  },
-  "nb.editorSettings.keymap.spritePane": {
-    "message": "Sprite Pane"
-  },
-  "nb.editorSettings.keymap.spriteVisibility": {
-    "message": "Toggle sprite visibility"
-  },
-  "nb.editorSettings.keymap.sprites": {
-    "message": "Sprites"
-  },
-  "nb.editorSettings.keymap.stageAndSpritePaneVisibility": {
-    "message": "Toggle stage and sprite pane visibility"
-  },
-  "nb.editorSettings.keymap.startProject": {
-    "message": "Start project"
-  },
-  "nb.editorSettings.keymap.stepProject": {
-    "message": "Step through project"
-  },
-  "nb.editorSettings.keymap.stepProjectHelp": {
-    "message": "Only available with the compiler disabled."
-  },
-  "nb.editorSettings.keymap.stopProject": {
-    "message": "Stop project"
-  },
-  "nb.editorSettings.keymap.tabs": {
-    "message": "Tabs"
-  },
-  "nb.editorSettings.keymap.undo": {
-    "message": "Undo"
-  },
-  "nb.editorSettings.keymap.utils": {
-    "message": "Utilities"
-  },
-  "nb.editorSettings.keymap.variablesTab": {
-    "message": "Variables tab"
-  },
-  "nb.editorSettings.keymapSection": {
-    "message": "Keymap"
   },
   "nb.editorSettings.labelContrastThreshold": {
     "message": "Label Contrast Threshold (0-255):"
@@ -542,6 +659,12 @@
   "nb.editorSettings.resetTabsVisibility": {
     "message": "Reset to defaults"
   },
+  "nb.editorSettings.runtimeSettingsToUrl": {
+    "message": "Add project runtime settings to URL"
+  },
+  "nb.editorSettings.runtimeSettingsToUrlHelp": {
+    "message": "If enabled, the project's runtime settings will be added to the URL as URL parameters. If disabled, opening links with the URL parameters will still work, but they will be removed upon loading the project."
+  },
   "nb.editorSettings.securitySection": {
     "message": "Security"
   },
@@ -596,7 +719,7 @@
     "message": "Vanilla palette"
   },
   "nb.editorSettings.vanillaPaletteHelp": {
-    "message": "Hides NitroBolt-exclusive blocks and hides the JSON and assets categories."
+    "message": "Hides NitroBolt-exclusive blocks and hides the JSON, assets and tables categories."
   },
   "nb.editorSettings.versionControl.defaultBranch": {
     "message": "Default branch name:"
@@ -1214,6 +1337,12 @@
   "nb.projectSettings.fileInput.remove": {
     "message": "Remove file",
     "description": "Appears as an option in a file selector when a file is selected."
+  },
+  "nb.projectSettings.fps": {
+    "message": "FPS:"
+  },
+  "nb.projectSettings.fpsHelp": {
+    "message": "Runs scripts at a certain number of frames per second."
   },
   "nb.projectSettings.gamepad": {
     "message": "Support USB or Bluetooth gamepads/controllers"
